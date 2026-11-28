@@ -1,1 +1,59 @@
-Create PHANTOM BLACK app
+PHANTOM BLACK, 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHANTOM BLACK</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#080810;color:white;
+  font-family:Arial,sans-serif;padding:24px;
+}
+header{text-align:center;margin:30px 0}
+h1{color:#a855f7;letter-spacing:4px}
+p{color:#aaa}
+button{
+  background:#8b5cf6;color:white;border:0;
+  padding:14px;border-radius:12px;
+  font-size:16px;width:100%;margin:12px 0;
+}
+.item{
+  background:#171722;padding:15px;
+  border-radius:12px;margin:10px 0;
+  overflow-wrap:anywhere;
+}
+input{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>PHANTOM BLACK</h1>
+<p>PRIVATE FILE MANAGER</p>
+</header>
+
+<button onclick="document.getElementById('files').click()">
+＋ Añadir archivos
+</button>
+
+<input type="file" id="files" multiple>
+
+<h3>Mis archivos</h3>
+<div id="list"></div>
+
+<script>
+const input=document.getElementById('files');
+const list=document.getElementById('list');
+
+input.addEventListener('change',()=>{
+  for(const file of input.files){
+    const item=document.createElement('div');
+    item.className='item';
+    item.textContent='📄 '+file.name;
+    list.appendChild(item);
+  }
+});
+</script>
+</body>
+</html>
