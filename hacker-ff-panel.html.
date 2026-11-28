@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HACKER FF PANEL</title>
+<style>
+body{background:#050908;color:white;font-family:Arial;padding:20px}
+h1{color:#39ff88;text-align:center}
+.card{background:#101a15;border:1px solid #39ff88;border-radius:14px;padding:18px;margin:15px 0}
+button{background:#19c765;color:black;padding:14px;border:0;border-radius:10px;width:100%;margin:10px 0;font-weight:bold}
+input{width:100%;accent-color:#39ff88}
+</style>
+</head>
+<body>
+<h1>⌖ HACKER FF PANEL</h1>
+<p style="text-align:center">BLACK • NEON GREEN • PRACTICE</p>
+
+<div class="card">
+<h3>⚡ HERRAMIENTAS DE PRÁCTICA</h3>
+<p>Radar simulado</p>
+<button onclick="alert('Radar de demostración activado')">ACTIVAR RADAR</button>
+<p>Entrenamiento de puntería</p>
+<button onclick="document.getElementById('mira').hidden=false">ACTIVAR MIRA</button>
+<h1 id="mira" hidden>＋</h1>
+</div>
+
+<div class="card">
+<h3>🎯 AJUSTES DE SENSIBILIDAD</h3>
+<div id="ajustes"></div>
+<button onclick="copiar()">COPIAR AJUSTES</button>
+<p id="mensaje"></p>
+</div>
+
+<p style="color:#aaa;font-size:12px">
+Panel independiente de práctica. No detecta jugadores ni modifica Free Fire MAX.
+</p>
+
+<script>
+const nombres=["General","Punto rojo","Mira 2x","Mira 4x"];
+const valores=[95,90,85,80];
+nombres.forEach((n,i)=>{
+document.getElementById("ajustes").innerHTML+=
+`<p>${n}: <span id="v${i}">${valores[i]}</span></p>
+<input type="range" min="0" max="200" value="${valores[i]}" oninput="document.getElementById('v${i}').textContent=this.value">`;
+});
+function copiar(){
+let t=nombres.map((n,i)=>n+": "+document.getElementById("v"+i).textContent).join("\n");
+navigator.clipboard.writeText(t).then(()=>document.getElementById("mensaje").textContent="¡Copiado!");
+}
+</script>
+</body>
+</html>
